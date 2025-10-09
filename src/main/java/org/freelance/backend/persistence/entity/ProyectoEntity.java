@@ -27,6 +27,12 @@ public class ProyectoEntity {
     private LocalDateTime fechaLimite;
     private BigDecimal presupuesto;
 
+    private Double progreso = 0.0;
+    private LocalDateTime ultimoCalculoProgreso;
+    private Boolean tieneAlertas = false;
+    private String alertasActivas;
+
+
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "cliente_id")
     private ClienteEntity cliente;

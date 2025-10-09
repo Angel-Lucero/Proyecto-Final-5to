@@ -1,110 +1,81 @@
 package org.freelance.backend.web.controller;
 
-import io.swagger.v3.oas.annotations.Operation;
-import io.swagger.v3.oas.annotations.Parameter;
-import io.swagger.v3.oas.annotations.responses.ApiResponse;
-import io.swagger.v3.oas.annotations.media.Content;
-import io.swagger.v3.oas.annotations.tags.Tag;
-import jakarta.validation.Valid;
-import org.freelance.backend.dominio.dto.ItemFacturaDto;
+import org.freelance.backend.dominio.exception.ItemsFacturaNoExisteException;
+import org.freelance.backend.dominio.repository.ItemsFacturaRepository;
+import org.freelance.backend.persistence.crud.CrudItemFacturaEntity;
+import org.freelance.backend.persistence.entity.ItemFacturaEntity;
+import org.freelance.backend.web.mapper.ItemFacturaMapper;
 import org.freelance.backend.dominio.dto.ModItemFacturaDto;
-import org.freelance.backend.dominio.service.ItemFacturaService;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.*;
+import org.freelance.backend.dominio.dto.ItemFacturaDto;
+import org.springframework.stereotype.Repository;
 
 import java.util.List;
 
-@RestController
-@RequestMapping("/v1/items-factura")
-@Tag(name = "Items de Factura", description = "Operaciones(CRUD) para los items de factura")
-public class ItemsFacturaController {
+@Repository
+public class ItemsFacturaEntityRepository implements ItemsFacturaRepository {
 
-    private final ItemFacturaService itemFacturaService;
+    private final CrudItemFacturaEntity crudItemFactura;
+    private final ItemFacturaMapper itemFacturaMapper;
 
-    public ItemsFacturaController(ItemFacturaService itemFacturaService) {
-        this.itemFacturaService = itemFacturaService;
+    public ItemsFacturaEntityRepository(CrudItemFacturaEntity crudItemFactura, ItemFacturaMapper itemFacturaMapper) {
+        this.crudItemFactura = crudItemFactura;
+        this.itemFacturaMapper = itemFacturaMapper;
     }
 
-    @GetMapping
-    @Operation(
-            summary = "Obtener todos los items de factura",
-            description = "Retorna una lista con todos los items de factura del sistema",
-            responses = {
-                    @ApiResponse(responseCode = "200", description = "Lista de items de factura obtenida exitosamente"),
-                    @ApiResponse(responseCode = "500", description = "Error interno del servidor", content = @Content)
-            }
-    )
-    public ResponseEntity<List<ItemFacturaDto>> obtenerTodo() {
-        return ResponseEntity.ok(itemFacturaService.obtenerTodoItemsFactura());
+    @Override
+    public List<ItemFacturaDto> obtenerTodoItemsFactura() {
+        return itemFacturaMapper.toDto((List<ItemFacturaEntity>) crudItemFactura.findAll());
     }
 
-    @GetMapping("{codigo}")
-    @Operation(
-            summary = "Obtener item de factura a partir del código",
-            description = "Retorna el item de factura que coincida con el código enviado",
-            responses = {
-                    @ApiResponse(responseCode = "200", description = "El item de factura fue encontrado con éxito"),
-                    @ApiResponse(responseCode = "404", description = "El item de factura no fue encontrado", content = @Content),
-                    @ApiResponse(responseCode = "500", description = "Error interno del servidor", content = @Content)
-            }
-    )
-    public ResponseEntity<ItemFacturaDto> obtenerItemFacturaPorCodigo(
-            @Parameter(description = "Identificador del item de factura a recuperar", example = "5")
-            @PathVariable Long codigo) {
-        return ResponseEntity.ok(itemFacturaService.obtenerItemFacturaPorCodigo(codigo));
+    @Override
+    public ItemFacturaDto obtenerItemsFacturaPorCodigo(Long codigo) {
+        return obtenerItemFacturaPorCodigo(codigo);
     }
 
-    @PostMapping
-    @Operation(
-            summary = "Crear un nuevo item de factura",
-            description = "Crea un nuevo item de factura en el sistema",
-            responses = {
-                    @ApiResponse(responseCode = "201", description = "Item de factura creado exitosamente"),
-                    @ApiResponse(responseCode = "400", description = "Datos de entrada inválidos", content = @Content),
-                    @ApiResponse(responseCode = "500", description = "Error interno del servidor", content = @Content)
-            }
-    )
-    public ResponseEntity<ItemFacturaDto> guardarItemFactura(
-            @Parameter(description = "Datos del item de factura a crear")
-            @RequestBody ItemFacturaDto itemFacturaDto) {
-        return ResponseEntity.status(HttpStatus.CREATED)
-                .body(itemFacturaService.guardarItemFactura(itemFacturaDto));
+    @Override
+    public ItemFacturaDto guardarItemsFactura(ItemFacturaDto itemFacturaDto) {
+        return guardarItemFactura(itemFacturaDto);
     }
 
-    @PutMapping("{codigo}")
-    @Operation(
-            summary = "Modificar un item de factura existente",
-            description = "Actualiza los datos de un item de factura existente",
-            responses = {
-                    @ApiResponse(responseCode = "200", description = "Item de factura modificado exitosamente"),
-                    @ApiResponse(responseCode = "400", description = "Datos de entrada inválidos", content = @Content),
-                    @ApiResponse(responseCode = "404", description = "Item de factura no encontrado", content = @Content),
-                    @ApiResponse(responseCode = "500", description = "Error interno del servidor", content = @Content)
-            }
-    )
-    public ResponseEntity<ItemFacturaDto> modificarItemFactura(
-            @Parameter(description = "Identificador del item de factura a modificar", example = "5")
-            @PathVariable Long codigo,
-            @Parameter(description = "Datos actualizados del item de factura")
-            @RequestBody @Valid ModItemFacturaDto modItemFacturaDto) {
-        return ResponseEntity.ok(itemFacturaService.modificarItemFactura(codigo, modItemFacturaDto));
+    @Override
+    public ItemFacturaDto modificarItemsFactura(Long codigo, ModItemFacturaDto itemFacturaDto) {
+        return modificarItbemFactura(codigo, itemFacturaDto);
     }
 
-    @DeleteMapping("{codigo}")
-    @Operation(
-            summary = "Eliminar un item de factura",
-            description = "Elimina un item de factura del sistema",
-            responses = {
-                    @ApiResponse(responseCode = "204", description = "Item de factura eliminado exitosamente"),
-                    @ApiResponse(responseCode = "404", description = "Item de factura no encontrado", content = @Content),
-                    @ApiResponse(responseCode = "500", description = "Error interno del servidor", content = @Content)
-            }
-    )
-    public ResponseEntity<Void> eliminarItemFactura(
-            @Parameter(description = "Identificador del item de factura a eliminar", example = "5")
-            @PathVariable Long codigo) {
-        itemFacturaService.eliminarItemFactura(codigo);
-        return ResponseEntity.noContent().build();
+    @Override
+    public void eliminarItemsFactura(Long codigo) {
+        eliminarItemFactura(codigo);
+    }
+
+    @Override
+    public ItemFacturaDto obtenerItemFacturaPorCodigo(Long codigo) {
+        ItemFacturaEntity itemFacturaEntity = crudItemFactura.findById(codigo)
+                .orElseThrow(() -> new ItemsFacturaNoExisteException("El item de factura con código " + codigo + " no existe."));
+        return itemFacturaMapper.toDto(itemFacturaEntity);
+    }
+
+    @Override
+    public ItemFacturaDto guardarItemFactura(ItemFacturaDto itemFacturaDto) {
+        ItemFacturaEntity itemFacturaEntity = itemFacturaMapper.toEntity(itemFacturaDto);
+        ItemFacturaEntity savedEntity = crudItemFactura.save(itemFacturaEntity);
+        return itemFacturaMapper.toDto(savedEntity);
+    }
+
+    @Override
+    public ItemFacturaDto modificarItbemFactura(Long codigo, ModItemFacturaDto modItemFacturaDto) {
+        ItemFacturaEntity itemFacturaEntity = crudItemFactura.findById(codigo)
+                .orElseThrow(() -> new ItemsFacturaNoExisteException("El item de factura con código " + codigo + " no existe."));
+
+        itemFacturaMapper.updateEntityFromModDto(modItemFacturaDto, itemFacturaEntity);
+        ItemFacturaEntity updatedEntity = crudItemFactura.save(itemFacturaEntity);
+        return itemFacturaMapper.toDto(updatedEntity);
+    }
+
+    @Override
+    public void eliminarItemFactura(Long codigo) {
+        if (!crudItemFactura.existsById(codigo)) {
+            throw new ItemsFacturaNoExisteException("El item de factura con código " + codigo + " no existe.");
+        }
+        crudItemFactura.deleteById(codigo);
     }
 }

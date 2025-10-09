@@ -21,9 +21,11 @@ public class TareaEntity {
     private TaskStatus estado;
 
     private Integer horasEstimadas;
-    private Integer horasReales;
+    private Integer horasReales = 0;
     private LocalDateTime fechaInicio;
     private LocalDateTime fechaFin;
+    private LocalDateTime ultimaActualizacionHoras;
+    private Boolean sobrepasoHoras = false;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "proyecto_id")
