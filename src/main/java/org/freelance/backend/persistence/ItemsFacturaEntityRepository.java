@@ -12,12 +12,12 @@ import org.springframework.stereotype.Repository;
 import java.util.List;
 
 @Repository
-public class ItemFacturaEntityRepository implements ItemsFacturaRepository {
+public class ItemsFacturaEntityRepository implements ItemsFacturaRepository {
 
     private final CrudItemFacturaEntity crudItemFactura;
     private final ItemFacturaMapper itemFacturaMapper;
 
-    public ItemFacturaEntityRepository(CrudItemFacturaEntity crudItemFactura, ItemFacturaMapper itemFacturaMapper) {
+    public ItemsFacturaEntityRepository(CrudItemFacturaEntity crudItemFactura, ItemFacturaMapper itemFacturaMapper) {
         this.crudItemFactura = crudItemFactura;
         this.itemFacturaMapper = itemFacturaMapper;
     }
@@ -25,6 +25,26 @@ public class ItemFacturaEntityRepository implements ItemsFacturaRepository {
     @Override
     public List<ItemFacturaDto> obtenerTodoItemsFactura() {
         return itemFacturaMapper.toDto((List<ItemFacturaEntity>) crudItemFactura.findAll());
+    }
+
+    @Override
+    public ItemFacturaDto obtenerItemsFacturaPorCodigo(Long codigo) {
+        return null;
+    }
+
+    @Override
+    public ItemFacturaDto guardarItemsFactura(ItemFacturaDto itemFacturaDto) {
+        return null;
+    }
+
+    @Override
+    public ItemFacturaDto modificarItemsFactura(Long codigo, ModItemFacturaDto itemFacturaDto) {
+        return null;
+    }
+
+    @Override
+    public void eliminarItemsFactura(Long codigo) {
+
     }
 
     @Override
@@ -42,7 +62,7 @@ public class ItemFacturaEntityRepository implements ItemsFacturaRepository {
     }
 
     @Override
-    public ItemFacturaDto modificarItemFactura(Long codigo, ModItemFacturaDto modItemFacturaDto) {
+    public ItemFacturaDto modificarItbemFactura(Long codigo, ModItemFacturaDto modItemFacturaDto) {
         ItemFacturaEntity itemFacturaEntity = crudItemFactura.findById(codigo)
                 .orElseThrow(() -> new ItemsFacturaNoExisteException("El item de factura con código " + codigo + " no existe."));
 
