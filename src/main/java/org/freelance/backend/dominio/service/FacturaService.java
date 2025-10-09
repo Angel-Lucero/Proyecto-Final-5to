@@ -1,0 +1,35 @@
+package org.freelance.backend.dominio.service;
+
+import org.freelance.backend.dominio.dto.ModFacturaDto;
+import org.freelance.backend.dominio.dto.FacturaDto;
+import org.freelance.backend.dominio.repository.FacturaRepository;
+
+import java.util.List;
+
+public class FacturaService {
+    private final FacturaRepository facturaRepository;
+
+    public FacturaService(FacturaRepository facturaRepository) {
+        this.facturaRepository = facturaRepository;
+    }
+
+    public List<FacturaDto> obtenerTodoFactura() {
+        return this.facturaRepository.obtenerTodoFactura();
+    }
+
+    public FacturaDto obtenerFacturaPorCodigo(Long codigo) {
+        return this.facturaRepository.obtenerFacturaPorCodigo(codigo);
+    }
+
+    public FacturaDto guardarFactura(FacturaDto facturaDto) {
+        return this.facturaRepository.guardarFactura(facturaDto);
+    }
+
+    public FacturaDto modificarFactura(Long codigo, ModFacturaDto modFacturaDto) {
+        return this.facturaRepository.modificarFactura(codigo, modFacturaDto);
+    }
+
+    public void eliminarFactura(Long codigo) {
+        this.facturaRepository.eliminarFactura(codigo);
+    }
+}
