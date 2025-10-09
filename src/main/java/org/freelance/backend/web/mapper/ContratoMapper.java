@@ -1,0 +1,37 @@
+package org.freelance.backend.web.mapper;
+
+import org.freelance.backend.dominio.dto.ContratoDto;
+import org.freelance.backend.dominio.dto.ModContratoDto;
+import org.freelance.backend.persistence.entity.ContratoEntity;
+import org.mapstruct.InheritInverseConfiguration;
+import org.mapstruct.Mapper;
+import org.mapstruct.Mapping;
+import org.mapstruct.MappingTarget;
+
+import java.util.List;
+
+@Mapper(componentModel = "spring", uses = {ContractStatusMapper.class})
+public interface ContratoMapper {
+
+    @Mapping(source = "proyecto.id", target = "projectId")
+    @Mapping(source = "proyecto.titulo", target = "projectTitle")
+    @Mapping(source = "freelancer.id", target = "freelancerId")
+    @Mapping(source = "freelancer.nombre", target = "freelancerName")
+    @Mapping(source = "estado", target = "status", qualifiedByName = "contractStatusToString")
+    ContratoDto toDto(ContratoEntity entity);
+
+    List<ContratoDto> toDto(List<ContratoEntity> entities);
+
+    @InheritInverseConfiguration
+    @Mapping(target = "id", ignore = true)
+    @Mapping(target = "proyecto", ignore = true)
+    @Mapping(target = "freelancer", ignore = true)
+    @Mapping(source = "status", target = "estado", qualifiedByName = "stringToContractStatus")
+    ContratoEntity toEntity(ContratoDto dto);
+
+    @Mapping(target = "id", ignore = true)
+    @Mapping(target = "proyecto", ignore = true)
+    @Mapping(target = "freelancer", ignore = true)
+    @Mapping(source = "status", target = "estado", qualifiedByName = "stringToContractStatus")
+    void updateEntityFromModDto(ModContratoDto dto, @MappingTarget ContratoEntity entity);
+}
