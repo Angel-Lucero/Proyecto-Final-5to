@@ -1,0 +1,10 @@
+package org.freelance.backend.dominio;
+
+public enum TaskStatus {
+    PENDING,
+    IN_PROGRESS,
+    IN_REVIEW,
+    COMPLETED,
+    BLOCKED,
+    CANCELLED
+}
