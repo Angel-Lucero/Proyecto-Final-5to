@@ -15,7 +15,6 @@ public record ModFacturaDto(
         LocalDateTime issueDate,
 
         @NotNull(message = "La fecha de vencimiento es obligatoria")
-        @Future(message = "La fecha de vencimiento debe ser en el futuro")
         LocalDateTime dueDate,
 
         @NotNull(message = "El estado es obligatorio")

@@ -16,11 +16,9 @@ public record ModProyectoDto(
         String description,
 
         @NotNull(message = "La fecha de inicio es obligatoria")
-        @FutureOrPresent(message = "La fecha de inicio debe ser hoy o en el futuro")
         LocalDateTime startDate,
 
         @NotNull(message = "La fecha límite es obligatoria")
-        @Future(message = "La fecha límite debe ser en el futuro")
         LocalDateTime deadline,
 
         @NotNull(message = "El presupuesto es obligatorio")
