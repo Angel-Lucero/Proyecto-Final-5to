@@ -15,6 +15,7 @@ public interface CrudProyectoEntity extends JpaRepository<ProyectoEntity, Long> 
     List<ProyectoEntity> findByFechaLimiteBefore(LocalDateTime fecha);
     List<ProyectoEntity> findByTieneAlertas(Boolean tieneAlertas);
     Optional<ProyectoEntity> findByTitulo(String titulo);
+    List<ProyectoEntity> findByClienteId(Long clienteId);
 
     default List<ProyectoEntity> findByTieneAlertasTrue() {
         return findByTieneAlertas(true);

@@ -4,10 +4,7 @@ import org.freelance.backend.dominio.service.AlertaService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.CrossOrigin;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 import java.util.Map;
@@ -36,6 +33,34 @@ public class AlertaController {
         } catch (Exception e) {
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
                     .body(Map.of("error", "Error al obtener alertas: " + e.getMessage()));
+        }
+    }
+
+    @GetMapping("/freelancers/{freelancerId}")
+    public ResponseEntity<?> obtenerAlertasFreelancer(@PathVariable Long freelancerId) {
+        try {
+            Map<String, Object> alertas = alertaService.obtenerAlertasFreelancer(freelancerId);
+            return ResponseEntity.ok(alertas);
+        } catch (RuntimeException e) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                    .body(Map.of("error", e.getMessage()));
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body(Map.of("error", "Error al obtener alertas del freelancer: " + e.getMessage()));
+        }
+    }
+
+    @GetMapping("/clientes/{clienteId}")
+    public ResponseEntity<?> obtenerAlertasCliente(@PathVariable Long clienteId) {
+        try {
+            Map<String, Object> alertas = alertaService.obtenerAlertasCliente(clienteId);
+            return ResponseEntity.ok(alertas);
+        } catch (RuntimeException e) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                    .body(Map.of("error", e.getMessage()));
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body(Map.of("error", "Error al obtener alertas del cliente: " + e.getMessage()));
         }
     }
 }

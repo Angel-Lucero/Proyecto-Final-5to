@@ -10,6 +10,7 @@ public interface CrudTareaEntity extends CrudRepository<TareaEntity, Long> {
     List<TareaEntity> findByProyectoId(Long proyectoId);
     List<TareaEntity> findBySobrepasoHoras(Boolean sobrepasoHoras);
     Optional<TareaEntity> findByTitulo(String titulo);
+    List<TareaEntity> findByFreelancerId(Long freelancerId);
 
     default List<TareaEntity> findBySobrepasoHorasTrue() {
         return findBySobrepasoHoras(true);
