@@ -19,6 +19,12 @@ public interface PagoMapper {
     @Mapping(source = "cliente.nombre", target = "clientName")
     @Mapping(source = "factura.id", target = "invoiceId")
     @Mapping(source = "estado", target = "status", qualifiedByName = "paymentStatusToString")
+    @Mapping(source = "numeroFactura", target = "invoiceNumber")
+    @Mapping(source = "monto", target = "amount")
+    @Mapping(source = "metodo", target = "method")
+    @Mapping(source = "fechaVencimiento", target = "dueDate")
+    @Mapping(source = "fechaPago", target = "paymentDate")
+    @Mapping(source = "notas", target = "notes")
     PagoDto toDto(PagoEntity entity);
 
     List<PagoDto> toDto(List<PagoEntity> entities);
@@ -35,6 +41,12 @@ public interface PagoMapper {
     @Mapping(target = "proyecto", ignore = true)
     @Mapping(target = "cliente", ignore = true)
     @Mapping(target = "factura", ignore = true)
+    @Mapping(target = "numeroFactura", ignore = true)
+    @Mapping(target = "fechaPago", ignore = true)
     @Mapping(source = "status", target = "estado", qualifiedByName = "stringToPaymentStatus")
+    @Mapping(source = "amount", target = "monto")
+    @Mapping(source = "method", target = "metodo")
+    @Mapping(source = "dueDate", target = "fechaVencimiento")
+    @Mapping(source = "notes", target = "notas")
     void updateEntityFromModDto(ModPagoDto dto, @MappingTarget PagoEntity entity);
 }

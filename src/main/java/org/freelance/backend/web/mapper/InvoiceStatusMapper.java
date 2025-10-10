@@ -10,29 +10,23 @@ public class InvoiceStatusMapper {
     @Named("stringToInvoiceStatus")
     public InvoiceStatus stringToInvoiceStatus(String estado) {
         if (estado == null) return null;
-        return switch (estado.toUpperCase()) {
-            case "BORRADOR" -> InvoiceStatus.DRAFT;
-            case "PENDIENTE" -> InvoiceStatus.PENDING;
-            case "PARCIALMENTE_PAGADA" -> InvoiceStatus.PARTIALLY_PAID;
-            case "PAGADA" -> InvoiceStatus.PAID;
-            case "ATRASADA" -> InvoiceStatus.OVERDUE;
-            case "CANCELADA" -> InvoiceStatus.CANCELLED;
-            case "REEMBOLSADA" -> InvoiceStatus.REFUNDED;
-            default -> null;
-        };
+        try {
+            return InvoiceStatus.valueOf(estado.toUpperCase());
+        } catch (IllegalArgumentException e) {
+            return switch (estado.toUpperCase()) {
+                case "PENDIENTE" -> InvoiceStatus.PENDING;
+                case "PAGADO" -> InvoiceStatus.PAID;
+                case "VENCIDO" -> InvoiceStatus.OVERDUE;
+                case "CANCELADO" -> InvoiceStatus.CANCELLED;
+                case "PARCIALMENTE_PAGADO" -> InvoiceStatus.PARTIALLY_PAID;
+                default -> throw new IllegalArgumentException("Valor de estado desconocido: " + estado);
+            };
+        }
     }
 
     @Named("invoiceStatusToString")
     public String invoiceStatusToString(InvoiceStatus estado) {
         if (estado == null) return null;
-        return switch (estado) {
-            case DRAFT -> "BORRADOR";
-            case PENDING -> "PENDIENTE";
-            case PARTIALLY_PAID -> "PARCIALMENTE_PAGADA";
-            case PAID -> "PAGADA";
-            case OVERDUE -> "ATRASADA";
-            case CANCELLED -> "CANCELADA";
-            case REFUNDED -> "REEMBOLSADA";
-        };
+        return estado.name();
     }
 }

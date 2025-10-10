@@ -25,4 +25,6 @@ public class ItemFacturaEntity {
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "tarea_id")
     private TareaEntity tarea;
+
+
 }

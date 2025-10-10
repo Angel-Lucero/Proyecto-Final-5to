@@ -37,13 +37,13 @@ public class ContratoEntityRepository implements ContratoRepository {
 
     @Override
     public ContratoDto guardarContrato(ContratoDto contratoDto) {
-        // Verificar si ya existe un contrato con el mismo número
-        if (this.crudContrato.findByNumeroContrato(contratoDto.contractNumber()).isPresent()) {
+        if (this.crudContrato.findFirstByNumeroContrato(contratoDto.contractNumber()).isPresent()) {
             throw new ContratoYaExisteException(contratoDto.contractNumber());
         }
+
         ContratoEntity contratoEntity = this.contratoMapper.toEntity(contratoDto);
-        this.crudContrato.save(contratoEntity);
-        return this.contratoMapper.toDto(contratoEntity);
+        ContratoEntity contratoGuardado = this.crudContrato.save(contratoEntity);
+        return this.contratoMapper.toDto(contratoGuardado);
     }
 
     @Override
@@ -52,8 +52,8 @@ public class ContratoEntityRepository implements ContratoRepository {
                 .orElseThrow(() -> new ContratoNoExisteException(codigo.toString()));
 
         this.contratoMapper.updateEntityFromModDto(modContratoDto, contratoEntity);
-        this.crudContrato.save(contratoEntity);
-        return this.contratoMapper.toDto(contratoEntity);
+        ContratoEntity contratoActualizado = this.crudContrato.save(contratoEntity);
+        return this.contratoMapper.toDto(contratoActualizado);
     }
 
     @Override
@@ -63,4 +63,3 @@ public class ContratoEntityRepository implements ContratoRepository {
         this.crudContrato.deleteById(contratoEntity.getId());
     }
 }
-

@@ -18,6 +18,12 @@ public interface TareaMapper {
     @Mapping(source = "freelancer.id", target = "freelancerId")
     @Mapping(source = "freelancer.nombre", target = "freelancerName")
     @Mapping(source = "estado", target = "status", qualifiedByName = "taskStatusToString")
+    @Mapping(source = "titulo", target = "title")
+    @Mapping(source = "descripcion", target = "description")
+    @Mapping(source = "horasEstimadas", target = "estimatedHours")
+    @Mapping(source = "horasReales", target = "actualHours")
+    @Mapping(source = "fechaInicio", target = "startDate")
+    @Mapping(source = "fechaFin", target = "endDate")
     TareaDto toDto(TareaEntity entity);
 
     List<TareaDto> toDto(List<TareaEntity> entities);
@@ -26,12 +32,30 @@ public interface TareaMapper {
     @Mapping(target = "id", ignore = true)
     @Mapping(target = "proyecto", ignore = true)
     @Mapping(target = "freelancer", ignore = true)
+    @Mapping(target = "itemsFactura", ignore = true) // ← AGREGAR ESTO
+    @Mapping(target = "ultimaActualizacionHoras", ignore = true)
+    @Mapping(target = "sobrepasoHoras", ignore = true)
     @Mapping(source = "status", target = "estado", qualifiedByName = "stringToTaskStatus")
+    @Mapping(source = "title", target = "titulo")
+    @Mapping(source = "description", target = "descripcion")
+    @Mapping(source = "estimatedHours", target = "horasEstimadas")
+    @Mapping(source = "actualHours", target = "horasReales")
+    @Mapping(source = "startDate", target = "fechaInicio")
+    @Mapping(source = "endDate", target = "fechaFin")
     TareaEntity toEntity(TareaDto dto);
 
     @Mapping(target = "id", ignore = true)
     @Mapping(target = "proyecto", ignore = true)
     @Mapping(target = "freelancer", ignore = true)
+    @Mapping(target = "itemsFactura", ignore = true)
+    @Mapping(target = "horasReales", ignore = true)
+    @Mapping(target = "fechaFin", ignore = true)
+    @Mapping(target = "ultimaActualizacionHoras", ignore = true)
+    @Mapping(target = "sobrepasoHoras", ignore = true)
     @Mapping(source = "status", target = "estado", qualifiedByName = "stringToTaskStatus")
+    @Mapping(source = "title", target = "titulo")
+    @Mapping(source = "description", target = "descripcion")
+    @Mapping(source = "estimatedHours", target = "horasEstimadas")
+    @Mapping(source = "startDate", target = "fechaInicio")
     void updateEntityFromModDto(ModTareaDto dto, @MappingTarget TareaEntity entity);
 }

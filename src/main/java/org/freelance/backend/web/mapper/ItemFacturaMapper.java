@@ -13,6 +13,10 @@ import java.util.List;
 @Mapper(componentModel = "spring")
 public interface ItemFacturaMapper {
 
+    @Mapping(source = "descripcion", target = "description")
+    @Mapping(source = "cantidad", target = "quantity")
+    @Mapping(source = "precioUnitario", target = "unitPrice")
+    @Mapping(source = "precioTotal", target = "totalPrice")
     @Mapping(source = "factura.id", target = "invoiceId")
     @Mapping(source = "tarea.id", target = "taskId")
     @Mapping(source = "tarea.titulo", target = "taskTitle")
@@ -29,5 +33,9 @@ public interface ItemFacturaMapper {
     @Mapping(target = "id", ignore = true)
     @Mapping(target = "factura", ignore = true)
     @Mapping(target = "tarea", ignore = true)
+    @Mapping(target = "precioTotal", ignore = true) // Se calcula en el servicio
+    @Mapping(source = "description", target = "descripcion")
+    @Mapping(source = "quantity", target = "cantidad")
+    @Mapping(source = "unitPrice", target = "precioUnitario")
     void updateEntityFromModDto(ModItemFacturaDto dto, @MappingTarget ItemFacturaEntity entity);
 }
