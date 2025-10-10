@@ -1,4 +1,3 @@
--- Clientes con diferentes tipos de empresas
 INSERT INTO clientes (nombre, email, telefono, empresa, direccion) VALUES
                                                                        ('Tech Solutions SA', 'contacto@techsolutions.com', '502 1234 5678', 'Tech Solutions', 'Av Reforma 10-50, Zona 9'),
                                                                        ('Marketing Digital GT', 'info@marketinggt.com', '502 2345 6789', 'Marketing Digital GT', 'Calzada Roosevelt 8-90, Zona 7'),
@@ -9,7 +8,6 @@ INSERT INTO clientes (nombre, email, telefono, empresa, direccion) VALUES
                                                                        ('Gobierno Local', 'tic@gobierno.local', '502 7890 1234', 'Municipalidad', 'Palacio Municipal, Zona 1'),
                                                                        ('Retail Chain GT', 'compras@retailgt.com', '502 8901 2345', 'SuperTiendas', 'Centro Comercial Megaplex, Zona 10');
 
--- Freelancers con diferentes especialidades y tarifas
 INSERT INTO freelancers (nombre, email, telefono, habilidades, tarifa_por_hora) VALUES
                                                                                     ('Juan Pérez', 'juan@dev.com', '502 1111 2222', 'Java, Spring Boot, MySQL, Microservices', 75.00),
                                                                                     ('María García', 'maria@design.com', '502 2222 3333', 'UI/UX Design, Figma, Adobe XD, Prototyping', 60.00),
@@ -20,7 +18,6 @@ INSERT INTO freelancers (nombre, email, telefono, habilidades, tarifa_por_hora) 
                                                                                     ('Diego Morales', 'diego@qa.com', '502 7777 8888', 'Testing, Selenium, Jest, Cypress, QA Automation', 55.00),
                                                                                     ('Elena Castro', 'elena@data.com', '502 8888 9999', 'Data Science, Python, SQL, Machine Learning', 95.00);
 
--- Proyectos con TODOS los estados posibles
 INSERT INTO proyectos (titulo, descripcion, estado, fecha_inicio, fecha_limite, presupuesto, cliente_id, progreso, tiene_alertas, alertas_activas, ultimo_calculo_progreso) VALUES
                                                                                                                                                                                 -- PLANNED
                                                                                                                                                                                 ('App Móvil Bancaria', 'Aplicación móvil para banca en línea con biometría', 'PLANNED', '2025-04-01 08:00:00', '2025-08-01 17:00:00', 75000.00, 3, 0.0, false, NULL, '2025-03-12 10:00:00'),
@@ -45,7 +42,6 @@ INSERT INTO proyectos (titulo, descripcion, estado, fecha_inicio, fecha_limite, 
                                                                                                                                                                                 -- PAUSED
                                                                                                                                                                                 ('App Red Social', 'Aplicación de red social especializada', 'PAUSED', '2025-02-01 10:00:00', '2025-06-01 18:00:00', 55000.00, 6, 25.0, false, NULL, '2025-03-01 10:00:00');
 
--- Contratos con TODOS los tipos y estados
 INSERT INTO contratos (numero_contrato, terminos, tipo, estado, monto_acordado, fecha_firma, fecha_fin, proyecto_id, freelancer_id) VALUES
                                                                                                                                         -- HOURLY - ACTIVE
                                                                                                                                         ('CTR-2025-001', 'Desarrollo backend a horas con reuniones diarias', 'HOURLY', 'ACTIVE', 45000.00, '2025-01-10 10:00:00', '2025-06-15 18:00:00', 3, 1),
@@ -76,7 +72,6 @@ INSERT INTO contratos (numero_contrato, terminos, tipo, estado, monto_acordado, 
                                                                                                                                         -- UNDER_NEGOTIATION
                                                                                                                                         ('CTR-2025-011', 'Portal intranet gobierno', 'FIXED_PRICE', 'UNDER_NEGOTIATION', 38000.00, NULL, NULL, 2, 7);
 
--- Tareas con TODOS los estados posibles
 INSERT INTO tareas (titulo, descripcion, estado, horas_estimadas, horas_reales, fecha_inicio, fecha_fin, proyecto_id, freelancer_id, sobrepaso_horas, ultima_actualizacion_horas) VALUES
                                                                                                                                                                                       -- PENDING
                                                                                                                                                                                       ('Análisis Requerimientos App Bancaria', 'Recolectar y documentar requerimientos para app móvil', 'PENDING', 40, 0, '2025-04-01 09:00:00', NULL, 1, 5, false, NULL),
@@ -106,7 +101,6 @@ INSERT INTO tareas (titulo, descripcion, estado, horas_estimadas, horas_reales, 
                                                                                                                                                                                       -- CANCELLED
                                                                                                                                                                                       ('Módulo CRM Clientes', 'Desarrollar módulo de gestión de clientes', 'CANCELLED', 50, 15, '2025-01-15 09:00:00', '2025-02-15 16:00:00', 9, 1, false, '2025-02-15 16:00:00');
 
--- Facturas con TODOS los tipos y estados
 INSERT INTO facturas (numero_factura, fecha_emision, fecha_vencimiento, subtotal, impuestos, total, notas, estado, tipo, proyecto_id, cliente_id) VALUES
                                                                                                                                                       -- PROFORMA - PENDING
                                                                                                                                                       ('FAC-2025-001', '2025-01-31 10:00:00', '2025-04-15 23:59:59', 25000.00, 3000.00, 28000.00, 'Factura proforma proyecto ERP - Primer pago', 'PENDING', 'PROFORMA', 3, 1),
@@ -138,7 +132,6 @@ INSERT INTO facturas (numero_factura, fecha_emision, fecha_vencimiento, subtotal
                                                                                                                                                       -- REFUNDED
                                                                                                                                                       ('FAC-2025-010', '2025-01-15 08:00:00', '2025-02-15 23:59:59', 12000.00, 1440.00, 13440.00, 'Factura reembolsada - Servicio no conforme', 'REFUNDED', 'FINAL', 9, 1);
 
--- Pagos con TODOS los métodos y estados
 INSERT INTO pagos (numero_factura, monto, estado, metodo, fecha_vencimiento, fecha_pago, notas, proyecto_id, cliente_id, factura_id) VALUES
                                                                                                                                          -- BANK_TRANSFER - PAID
                                                                                                                                          ('FAC-2025-004', 25200.00, 'PAID', 'BANK_TRANSFER', '2025-02-16 23:59:59', '2025-02-10 14:30:00', 'Pago completo por transferencia bancaria', 8, 2, 4),
@@ -165,7 +158,6 @@ INSERT INTO pagos (numero_factura, monto, estado, metodo, fecha_vencimiento, fec
                                                                                                                                          -- BANK_TRANSFER - REFUNDED
                                                                                                                                          ('FAC-2025-010', 13440.00, 'REFUNDED', 'BANK_TRANSFER', '2025-02-15 23:59:59', '2025-02-01 09:30:00', 'Pago reembolsado por inconformidad', 9, 1, 10);
 
--- Items de factura relacionados con tareas
 INSERT INTO items_factura (descripcion, cantidad, precio_unitario, precio_total, factura_id, tarea_id) VALUES
                                                                                                            ('Desarrollo módulo usuarios ERP', 1, 8000.00, 8000.00, 1, 10),
                                                                                                            ('Diseño interfaz dashboard administrativo', 1, 7500.00, 7500.00, 2, 11),
@@ -178,8 +170,7 @@ INSERT INTO items_factura (descripcion, cantidad, precio_unitario, precio_total,
                                                                                                            ('Desarrollo app red social', 1, 8000.00, 8000.00, 9, 15),
                                                                                                            ('Módulo CRM clientes', 1, 12000.00, 12000.00, 10, 16);
 
---Para las funcionalidades 2 y 4:
--- Clientes con diferentes tipos de empresas
+
 INSERT INTO clientes (nombre, email, telefono, empresa, direccion) VALUES
                                                                        ('Tech Solutions SA', 'contacto@techsolutions.com', '502 1234 5678', 'Tech Solutions', 'Av Reforma 10-50, Zona 9'),
                                                                        ('Marketing Digital GT', 'info@marketinggt.com', '502 2345 6789', 'Marketing Digital GT', 'Calzada Roosevelt 8-90, Zona 7'),
@@ -190,7 +181,6 @@ INSERT INTO clientes (nombre, email, telefono, empresa, direccion) VALUES
                                                                        ('Gobierno Local', 'tic@gobierno.local', '502 7890 1234', 'Municipalidad', 'Palacio Municipal, Zona 1'),
                                                                        ('Retail Chain GT', 'compras@retailgt.com', '502 8901 2345', 'SuperTiendas', 'Centro Comercial Megaplex, Zona 10');
 
--- Freelancers con diferentes especialidades y tarifas
 INSERT INTO freelancers (nombre, email, telefono, habilidades, tarifa_por_hora) VALUES
                                                                                     ('Juan Pérez', 'juan@dev.com', '502 1111 2222', 'Java, Spring Boot, MySQL, Microservices', 75.00),
                                                                                     ('María García', 'maria@design.com', '502 2222 3333', 'UI/UX Design, Figma, Adobe XD, Prototyping', 60.00),
@@ -201,7 +191,6 @@ INSERT INTO freelancers (nombre, email, telefono, habilidades, tarifa_por_hora) 
                                                                                     ('Diego Morales', 'diego@qa.com', '502 7777 8888', 'Testing, Selenium, Jest, Cypress, QA Automation', 55.00),
                                                                                     ('Elena Castro', 'elena@data.com', '502 8888 9999', 'Data Science, Python, SQL, Machine Learning', 95.00);
 
--- Proyectos con fechas específicas para mostrar alertas (10/10/2025)
 INSERT INTO proyectos (titulo, descripcion, estado, fecha_inicio, fecha_limite, presupuesto, cliente_id, progreso, tiene_alertas, alertas_activas, ultimo_calculo_progreso) VALUES
                                                                                                                                                                                 -- PROYECTOS PRÓXIMOS A VENCER (dentro de 7 días)
                                                                                                                                                                                 ('Portal Web Universitario CRÍTICO', 'Rediseño urgente del portal web - VENCE PRONTO', 'IN_PROGRESS', '2025-09-01 10:00:00', '2025-10-15 16:00:00', 35000.00, 5, 75.0, true, 'PROXIMO_VENCIMIENTO,BAJO_PROGRESO', '2025-10-10 10:00:00'),
@@ -222,7 +211,6 @@ INSERT INTO proyectos (titulo, descripcion, estado, fecha_inicio, fecha_limite, 
                                                                                                                                                                                 -- PROYECTOS COMPLETADOS
                                                                                                                                                                                 ('App Delivery Completada', 'Aplicación de delivery exitosa', 'COMPLETED', '2025-06-01 08:00:00', '2025-08-31 17:00:00', 25000.00, 6, 100.0, false, NULL, '2025-10-10 10:00:00');
 
--- Tareas con diferentes escenarios para alertas
 INSERT INTO tareas (titulo, descripcion, estado, horas_estimadas, horas_reales, fecha_inicio, fecha_fin, proyecto_id, freelancer_id, sobrepaso_horas, ultima_actualizacion_horas) VALUES
                                                                                                                                                                                       -- TAREAS CON SOBREPASO DE HORAS (para alertas)
                                                                                                                                                                                       ('Desarrollo API REST CRÍTICA', 'Implementar endpoints sistema ERP - MUCHAS HORAS EXTRA', 'IN_PROGRESS', 120, 210, '2025-08-01 08:00:00', NULL, 5, 1, true, '2025-10-10 09:00:00'),
@@ -242,24 +230,20 @@ INSERT INTO tareas (titulo, descripcion, estado, horas_estimadas, horas_reales, 
                                                                                                                                                                                       ('Análisis Requerimientos', 'Recolectar y documentar requerimientos iniciales', 'COMPLETED', 40, 35, '2025-08-01 09:00:00', '2025-08-20 16:00:00', 5, 1, false, '2025-08-20 16:00:00'),
                                                                                                                                                                                       ('Diseño Base de Datos', 'Diseñar esquema base de datos sistema', 'COMPLETED', 50, 45, '2025-08-05 09:00:00', '2025-08-25 18:00:00', 5, 1, false, '2025-08-25 18:00:00');
 
--- Contratos
 INSERT INTO contratos (numero_contrato, terminos, tipo, estado, monto_acordado, fecha_firma, fecha_fin, proyecto_id, freelancer_id) VALUES
                                                                                                                                         ('CTR-2025-101', 'Desarrollo backend sistema ERP', 'HOURLY', 'ACTIVE', 75000.00, '2025-07-15 10:00:00', '2025-12-15 18:00:00', 5, 1),
                                                                                                                                         ('CTR-2025-102', 'Diseño UI/UX completo', 'FIXED_PRICE', 'ACTIVE', 35000.00, '2025-07-20 11:00:00', '2025-10-20 17:00:00', 5, 2),
                                                                                                                                         ('CTR-2025-103', 'Desarrollo app móvil bancaria', 'FIXED_PRICE', 'ACTIVE', 60000.00, '2025-08-10 09:30:00', '2025-10-30 16:30:00', 2, 5),
                                                                                                                                         ('CTR-2025-104', 'Desarrollo frontend plataforma', 'HOURLY', 'ACTIVE', 40000.00, '2025-08-18 08:00:00', '2025-11-18 17:00:00', 6, 3);
 
--- Facturas
 INSERT INTO facturas (numero_factura, fecha_emision, fecha_vencimiento, subtotal, impuestos, total, notas, estado, tipo, proyecto_id, cliente_id) VALUES
                                                                                                                                                       ('FAC-2025-501', '2025-10-01 10:00:00', '2025-10-20 23:59:59', 25000.00, 3000.00, 28000.00, 'Factura proyecto ERP - Próximo a vencer', 'PENDING', 'FINAL', 5, 1),
                                                                                                                                                       ('FAC-2025-502', '2025-09-28 09:00:00', '2025-10-05 23:59:59', 15000.00, 1800.00, 16800.00, 'Factura vencida - Enviar recordatorio', 'OVERDUE', 'FINAL', 3, 8),
                                                                                                                                                       ('FAC-2025-503', '2025-10-05 11:00:00', '2025-10-25 23:59:59', 20000.00, 2400.00, 22400.00, 'Avance desarrollo app móvil', 'PARTIALLY_PAID', 'PROFORMA', 2, 3);
 
--- Pagos
 INSERT INTO pagos (numero_factura, monto, estado, metodo, fecha_vencimiento, fecha_pago, notas, proyecto_id, cliente_id, factura_id) VALUES
     ('FAC-2025-503', 10000.00, 'PARTIALLY_PAID', 'BANK_TRANSFER', '2025-10-25 23:59:59', '2025-10-08 12:00:00', 'Primer abono proyecto app móvil', 2, 3, 3);
 
--- Items de factura
 INSERT INTO items_factura (descripcion, cantidad, precio_unitario, precio_total, factura_id, tarea_id) VALUES
                                                                                                            ('Desarrollo módulo usuarios ERP', 1, 15000.00, 15000.00, 1, 1),
                                                                                                            ('Diseño interfaz dashboard', 1, 10000.00, 10000.00, 1, 2),
