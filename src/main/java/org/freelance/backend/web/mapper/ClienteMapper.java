@@ -10,21 +10,32 @@ import org.mapstruct.Mapping;
 import org.mapstruct.MappingTarget;
 
 import java.util.List;
-
 @Mapper(componentModel = "spring")
 public interface ClienteMapper {
 
+    @Mapping(source = "nombre", target = "name")
+    @Mapping(source = "telefono", target = "phone")
+    @Mapping(source = "empresa", target = "company")
+    @Mapping(source = "direccion", target = "address")
     ClienteDto toDto(ClienteEntity entity);
 
     List<ClienteDto> toDto(List<ClienteEntity> entities);
 
     @InheritInverseConfiguration
+    @Mapping(source = "name", target = "nombre")
+    @Mapping(source = "phone", target = "telefono")
+    @Mapping(source = "company", target = "empresa")
+    @Mapping(source = "address", target = "direccion")
     @Mapping(target = "id", ignore = true)
     @Mapping(target = "proyectos", ignore = true)
     @Mapping(target = "pagos", ignore = true)
     @Mapping(target = "facturas", ignore = true)
     ClienteEntity toEntity(ClienteDto dto);
 
+    @Mapping(source = "name", target = "nombre")
+    @Mapping(source = "phone", target = "telefono")
+    @Mapping(source = "company", target = "empresa")
+    @Mapping(source = "address", target = "direccion")
     @Mapping(target = "id", ignore = true)
     @Mapping(target = "proyectos", ignore = true)
     @Mapping(target = "pagos", ignore = true)
