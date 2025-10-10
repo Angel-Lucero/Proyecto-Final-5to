@@ -61,4 +61,21 @@ public class TareaEntityRepository implements TareaRepository {
                 .orElseThrow(() -> new TareaNoExisteException(codigo.toString()));
         this.crudTarea.deleteById(tareaEntity.getId());
     }
+
+    @Override
+    public TareaDto registrarHoras(Long tareaId, Integer horasTrabajadas) {
+        TareaEntity tarea = crudTarea.findById(tareaId)
+                .orElseThrow(() -> new TareaNoExisteException(tareaId.toString()));
+
+        int nuevasHoras = tarea.getHorasReales() + horasTrabajadas;
+        tarea.setHorasReales(nuevasHoras);
+        tarea.setUltimaActualizacionHoras(java.time.LocalDateTime.now());
+        tarea.setSobrepasoHoras(
+                tarea.getHorasEstimadas() != null && nuevasHoras > tarea.getHorasEstimadas()
+        );
+
+        TareaEntity actualizada = crudTarea.save(tarea);
+        return tareaMapper.toDto(actualizada);
+    }
+
 }
