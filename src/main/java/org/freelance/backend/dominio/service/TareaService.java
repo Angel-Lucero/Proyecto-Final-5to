@@ -3,9 +3,12 @@ package org.freelance.backend.dominio.service;
 import org.freelance.backend.dominio.dto.ModTareaDto;
 import org.freelance.backend.dominio.dto.TareaDto;
 import org.freelance.backend.dominio.repository.TareaRepository;
+import org.springframework.stereotype.Service;
 
 import java.util.List;
 
+
+@Service
 public class TareaService {
     private final TareaRepository tareaRepository;
 

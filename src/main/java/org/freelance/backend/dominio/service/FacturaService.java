@@ -3,9 +3,11 @@ package org.freelance.backend.dominio.service;
 import org.freelance.backend.dominio.dto.ModFacturaDto;
 import org.freelance.backend.dominio.dto.FacturaDto;
 import org.freelance.backend.dominio.repository.FacturaRepository;
+import org.springframework.stereotype.Service;
 
 import java.util.List;
 
+@Service
 public class FacturaService {
     private final FacturaRepository facturaRepository;
 

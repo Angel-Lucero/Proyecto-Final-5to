@@ -8,6 +8,7 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import org.freelance.backend.dominio.dto.ModTareaDto;
 import org.freelance.backend.dominio.dto.TareaDto;
+
 import org.freelance.backend.dominio.service.TareaService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -25,6 +26,7 @@ public class TareaController {
     public TareaController(TareaService tareaService) {
         this.tareaService = tareaService;
     }
+
 
     @GetMapping
     @Operation(

@@ -37,12 +37,12 @@ public class PagoEntityRepository implements PagoRepository {
 
     @Override
     public PagoDto guardarPago(PagoDto pagoDto) {
-        if (this.crudPago.findByNumeroFactura(pagoDto.invoiceId()).isPresent()) {
-            throw new PagoYaExisteException(pagoDto.invoiceId());
+        if (this.crudPago.findByNumeroFactura(pagoDto.invoiceNumber()).isPresent()) {
+            throw new PagoYaExisteException(pagoDto.invoiceNumber());
         }
         PagoEntity pagoEntity = this.pagoMapper.toEntity(pagoDto);
-        this.crudPago.save(pagoEntity);
-        return this.pagoMapper.toDto(pagoEntity);
+        PagoEntity savedEntity = this.crudPago.save(pagoEntity);
+        return this.pagoMapper.toDto(savedEntity);
     }
 
     @Override
@@ -51,8 +51,8 @@ public class PagoEntityRepository implements PagoRepository {
                 .orElseThrow(() -> new PagoNoExisteException(codigo.toString()));
 
         this.pagoMapper.updateEntityFromModDto(modPagoDto, pagoEntity);
-        this.crudPago.save(pagoEntity);
-        return this.pagoMapper.toDto(pagoEntity);
+        PagoEntity updatedEntity = this.crudPago.save(pagoEntity);
+        return this.pagoMapper.toDto(updatedEntity);
     }
 
     @Override

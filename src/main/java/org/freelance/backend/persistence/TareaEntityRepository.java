@@ -37,12 +37,12 @@ public class TareaEntityRepository implements TareaRepository {
 
     @Override
     public TareaDto guardarTarea(TareaDto tareaDto) {
-        if (this.crudTarea.findByTitulo(tareaDto.titulo()).isPresent()) {
-            throw new TareaYaExisteException(tareaDto.titulo());
+        if (this.crudTarea.findByTitulo(tareaDto.title()).isPresent()) {
+            throw new TareaYaExisteException(tareaDto.title());
         }
         TareaEntity tareaEntity = this.tareaMapper.toEntity(tareaDto);
-        this.crudTarea.save(tareaEntity);
-        return this.tareaMapper.toDto(tareaEntity);
+        TareaEntity savedEntity = this.crudTarea.save(tareaEntity);
+        return this.tareaMapper.toDto(savedEntity);
     }
 
     @Override
@@ -51,8 +51,8 @@ public class TareaEntityRepository implements TareaRepository {
                 .orElseThrow(() -> new TareaNoExisteException(codigo.toString()));
 
         this.tareaMapper.updateEntityFromModDto(modTareaDto, tareaEntity);
-        this.crudTarea.save(tareaEntity);
-        return this.tareaMapper.toDto(tareaEntity);
+        TareaEntity updatedEntity = this.crudTarea.save(tareaEntity);
+        return this.tareaMapper.toDto(updatedEntity);
     }
 
     @Override
