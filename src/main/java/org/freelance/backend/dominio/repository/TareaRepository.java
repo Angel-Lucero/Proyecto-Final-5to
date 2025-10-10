@@ -11,4 +11,5 @@ public interface TareaRepository {
     TareaDto guardarTarea(TareaDto tareaDto);
     TareaDto modificarTarea(Long codigo, ModTareaDto tareaDto);
     void eliminarTarea(Long codigo);
+    TareaDto registrarHoras(Long tareaId, Integer horasTrabajadas);
 }
