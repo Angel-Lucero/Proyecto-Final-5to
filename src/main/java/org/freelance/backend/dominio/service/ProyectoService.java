@@ -3,9 +3,11 @@ package org.freelance.backend.dominio.service;
 import org.freelance.backend.dominio.dto.ProyectoDto;
 import org.freelance.backend.dominio.dto.ModProyectoDto;
 import org.freelance.backend.dominio.repository.ProyectoRepository;
+import org.springframework.stereotype.Service;
 
 import java.util.List;
 
+@Service
 public class ProyectoService {
     private final ProyectoRepository proyectoRepository;
 

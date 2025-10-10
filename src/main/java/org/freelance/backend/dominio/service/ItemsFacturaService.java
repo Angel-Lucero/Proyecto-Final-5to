@@ -16,8 +16,8 @@ public class ItemsFacturaService {
         this.itemsFacturaRepository = itemsFacturaRepository;
     }
 
-    public List<ItemFacturaDto> obtenerTodoItemsFactura() {
-        return itemsFacturaRepository.obtenerTodoItemsFactura();
+    public List<ItemFacturaDto> obtenerTodosItemsFactura() {
+        return itemsFacturaRepository.obtenerTodosItemsFactura();
     }
 
     public ItemFacturaDto obtenerItemsFacturaPorCodigo(Long codigo) {

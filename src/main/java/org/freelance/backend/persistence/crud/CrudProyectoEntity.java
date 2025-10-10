@@ -13,6 +13,7 @@ public interface CrudProyectoEntity extends CrudRepository<ProyectoEntity, Long>
     List<ProyectoEntity> findByFechaLimiteBetween(LocalDateTime start, LocalDateTime end);
     List<ProyectoEntity> findByFechaLimiteBefore(LocalDateTime fecha);
     List<ProyectoEntity> findByTieneAlertas(Boolean tieneAlertas);
+    Optional<ProyectoEntity> findByTitulo(String titulo);
 
     default List<ProyectoEntity> findByTieneAlertasTrue() {
         return findByTieneAlertas(true);

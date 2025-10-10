@@ -23,58 +23,39 @@ public class ItemsFacturaEntityRepository implements ItemsFacturaRepository {
     }
 
     @Override
-    public List<ItemFacturaDto> obtenerTodoItemsFactura() {
+    public List<ItemFacturaDto> obtenerTodosItemsFactura() {
         return itemFacturaMapper.toDto((List<ItemFacturaEntity>) crudItemFactura.findAll());
     }
 
     @Override
     public ItemFacturaDto obtenerItemsFacturaPorCodigo(Long codigo) {
-        return null;
+        ItemFacturaEntity itemFacturaEntity = crudItemFactura.findById(codigo)
+                .orElseThrow(() -> new ItemsFacturaNoExisteException("El item de factura con código " + codigo + " no existe."));
+        return itemFacturaMapper.toDto(itemFacturaEntity);
     }
 
     @Override
     public ItemFacturaDto guardarItemsFactura(ItemFacturaDto itemFacturaDto) {
-        return null;
-    }
-
-    @Override
-    public ItemFacturaDto modificarItemsFactura(Long codigo, ModItemFacturaDto itemFacturaDto) {
-        return null;
-    }
-
-    @Override
-    public void eliminarItemsFactura(Long codigo) {
-
-    }
-
-    @Override
-    public ItemFacturaDto obtenerItemFacturaPorCodigo(Long codigo) {
-        ItemFacturaEntity itemFacturaEntity = crudItemFactura.findById(codigo)
-                .orElseThrow(() -> new ItemsFacturaNoExisteException("El item de factura con código " + codigo + " no existe."));
-        return itemFacturaMapper.toDto(itemFacturaEntity);
-    }
-
-    @Override
-    public ItemFacturaDto guardarItemFactura(ItemFacturaDto itemFacturaDto) {
         ItemFacturaEntity itemFacturaEntity = itemFacturaMapper.toEntity(itemFacturaDto);
-        crudItemFactura.save(itemFacturaEntity);
-        return itemFacturaMapper.toDto(itemFacturaEntity);
+        ItemFacturaEntity savedEntity = crudItemFactura.save(itemFacturaEntity);
+        return itemFacturaMapper.toDto(savedEntity);
     }
 
     @Override
-    public ItemFacturaDto modificarItbemFactura(Long codigo, ModItemFacturaDto modItemFacturaDto) {
+    public ItemFacturaDto modificarItemsFactura(Long codigo, ModItemFacturaDto modItemFacturaDto) {
         ItemFacturaEntity itemFacturaEntity = crudItemFactura.findById(codigo)
                 .orElseThrow(() -> new ItemsFacturaNoExisteException("El item de factura con código " + codigo + " no existe."));
 
         itemFacturaMapper.updateEntityFromModDto(modItemFacturaDto, itemFacturaEntity);
-        crudItemFactura.save(itemFacturaEntity);
-        return itemFacturaMapper.toDto(itemFacturaEntity);
+        ItemFacturaEntity updatedEntity = crudItemFactura.save(itemFacturaEntity);
+        return itemFacturaMapper.toDto(updatedEntity);
     }
 
     @Override
-    public void eliminarItemFactura(Long codigo) {
-        ItemFacturaEntity itemFacturaEntity = crudItemFactura.findById(codigo)
-                .orElseThrow(() -> new ItemsFacturaNoExisteException("El item de factura con código " + codigo + " no existe."));
-        crudItemFactura.deleteById(itemFacturaEntity.getId());
+    public void eliminarItemsFactura(Long codigo) {
+        if (!crudItemFactura.existsById(codigo)) {
+            throw new ItemsFacturaNoExisteException("El item de factura con código " + codigo + " no existe.");
+        }
+        crudItemFactura.deleteById(codigo);
     }
 }
