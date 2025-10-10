@@ -16,8 +16,8 @@ public record ModFreelancerDto(
         String email,
 
         @NotBlank(message = "El teléfono es obligatorio")
-        @Pattern(regexp = "^[+]?502[\\s\\-]?[2-7][0-9]{3}[\\s\\-]?[0-9]{4}$",
-                message = "El formato del teléfono guatemalteco no es válido. Ejemplo: +502 1234 5678")
+        @Pattern(regexp = "^[+]?502[\\s\\-]?[1-9][0-9]{3}[\\s\\-]?[0-9]{4}$|^[+]?502[0-9]{8}$",
+                message = "El formato del teléfono guatemalteco no es válido. Ejemplos: +502 1234 5678, 50212345678")
         String phone,
 
         @NotBlank(message = "Las habilidades son obligatorias")

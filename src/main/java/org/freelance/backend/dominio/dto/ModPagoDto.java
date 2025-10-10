@@ -4,7 +4,6 @@ import jakarta.validation.constraints.DecimalMin;
 import jakarta.validation.constraints.Future;
 import jakarta.validation.constraints.NotNull;
 import org.freelance.backend.dominio.PaymentMethod;
-import org.freelance.backend.dominio.PaymentStatus;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
@@ -22,7 +21,7 @@ public record ModPagoDto(
         LocalDateTime dueDate,
 
         @NotNull(message = "El estado es obligatorio")
-        PaymentStatus status,
+        String status,
 
         String notes,
 

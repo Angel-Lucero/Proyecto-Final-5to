@@ -4,11 +4,14 @@ import org.freelance.backend.dominio.exception.ItemsFacturaNoExisteException;
 import org.freelance.backend.dominio.repository.ItemsFacturaRepository;
 import org.freelance.backend.persistence.crud.CrudItemFacturaEntity;
 import org.freelance.backend.persistence.entity.ItemFacturaEntity;
+import org.freelance.backend.persistence.entity.FacturaEntity; // ✅ NUEVO IMPORT
+import org.freelance.backend.persistence.entity.TareaEntity;   // ✅ NUEVO IMPORT
 import org.freelance.backend.web.mapper.ItemFacturaMapper;
 import org.freelance.backend.dominio.dto.ModItemFacturaDto;
 import org.freelance.backend.dominio.dto.ItemFacturaDto;
 import org.springframework.stereotype.Repository;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 @Repository
@@ -37,6 +40,19 @@ public class ItemsFacturaEntityRepository implements ItemsFacturaRepository {
     @Override
     public ItemFacturaDto guardarItemsFactura(ItemFacturaDto itemFacturaDto) {
         ItemFacturaEntity itemFacturaEntity = itemFacturaMapper.toEntity(itemFacturaDto);
+
+        if (itemFacturaDto.invoiceId() != null) {
+            FacturaEntity factura = new FacturaEntity();
+            factura.setId(itemFacturaDto.invoiceId());
+            itemFacturaEntity.setFactura(factura);
+        }
+
+        if (itemFacturaDto.taskId() != null) {
+            TareaEntity tarea = new TareaEntity();
+            tarea.setId(itemFacturaDto.taskId());
+            itemFacturaEntity.setTarea(tarea);
+        }
+
         ItemFacturaEntity savedEntity = crudItemFactura.save(itemFacturaEntity);
         return itemFacturaMapper.toDto(savedEntity);
     }
@@ -47,6 +63,13 @@ public class ItemsFacturaEntityRepository implements ItemsFacturaRepository {
                 .orElseThrow(() -> new ItemsFacturaNoExisteException("El item de factura con código " + codigo + " no existe."));
 
         itemFacturaMapper.updateEntityFromModDto(modItemFacturaDto, itemFacturaEntity);
+
+        if (modItemFacturaDto.taskId() != null) {
+            TareaEntity tarea = new TareaEntity();
+            tarea.setId(modItemFacturaDto.taskId());
+            itemFacturaEntity.setTarea(tarea);
+        }
+
         ItemFacturaEntity updatedEntity = crudItemFactura.save(itemFacturaEntity);
         return itemFacturaMapper.toDto(updatedEntity);
     }

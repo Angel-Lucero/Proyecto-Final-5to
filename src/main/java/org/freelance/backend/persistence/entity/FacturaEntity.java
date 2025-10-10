@@ -30,7 +30,8 @@ public class FacturaEntity {
     private InvoiceStatus estado;
 
     @Enumerated(EnumType.STRING)
-    private InvoiceType tipo;
+    @Column(columnDefinition = "varchar(20) default 'PROFORMA'")
+    private InvoiceType tipo = InvoiceType.PROFORMA;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "proyecto_id")

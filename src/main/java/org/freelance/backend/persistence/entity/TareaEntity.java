@@ -5,6 +5,8 @@ import lombok.Data;
 import org.freelance.backend.dominio.TaskStatus;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Table(name = "tareas")
@@ -34,4 +36,8 @@ public class TareaEntity {
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "freelancer_id")
     private FreelancerEntity freelancer;
+
+    @OneToMany(mappedBy = "tarea", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<ItemFacturaEntity> itemsFactura = new ArrayList<>();
+
 }

@@ -7,6 +7,8 @@ import org.freelance.backend.dominio.exception.FacturaYaExisteException;
 import org.freelance.backend.dominio.repository.FacturaRepository;
 import org.freelance.backend.persistence.crud.CrudFacturaEntity;
 import org.freelance.backend.persistence.entity.FacturaEntity;
+import org.freelance.backend.persistence.entity.ProyectoEntity;
+import org.freelance.backend.persistence.entity.ClienteEntity;
 import org.freelance.backend.web.mapper.FacturaMapper;
 import org.springframework.stereotype.Repository;
 
@@ -40,9 +42,23 @@ public class FacturaEntityRepository implements FacturaRepository {
         if (this.crudFactura.findByNumeroFactura(facturaDto.invoiceNumber()).isPresent()) {
             throw new FacturaYaExisteException(facturaDto.invoiceNumber());
         }
+
         FacturaEntity facturaEntity = this.facturaMapper.toEntity(facturaDto);
-        this.crudFactura.save(facturaEntity);
-        return this.facturaMapper.toDto(facturaEntity);
+
+        if (facturaDto.projectId() != null) {
+            ProyectoEntity proyecto = new ProyectoEntity();
+            proyecto.setId(facturaDto.projectId());
+            facturaEntity.setProyecto(proyecto);
+        }
+
+        if (facturaDto.clientId() != null) {
+            ClienteEntity cliente = new ClienteEntity();
+            cliente.setId(facturaDto.clientId());
+            facturaEntity.setCliente(cliente);
+        }
+
+        FacturaEntity facturaGuardada = this.crudFactura.save(facturaEntity);
+        return this.facturaMapper.toDto(facturaGuardada);
     }
 
     @Override
@@ -51,8 +67,21 @@ public class FacturaEntityRepository implements FacturaRepository {
                 .orElseThrow(() -> new FacturaNoExisteException(codigo.toString()));
 
         this.facturaMapper.updateEntityFromModDto(modFacturaDto, facturaEntity);
-        this.crudFactura.save(facturaEntity);
-        return this.facturaMapper.toDto(facturaEntity);
+
+        if (modFacturaDto.projectId() != null) {
+            ProyectoEntity proyecto = new ProyectoEntity();
+            proyecto.setId(modFacturaDto.projectId());
+            facturaEntity.setProyecto(proyecto);
+        }
+
+        if (modFacturaDto.clientId() != null) {
+            ClienteEntity cliente = new ClienteEntity();
+            cliente.setId(modFacturaDto.clientId());
+            facturaEntity.setCliente(cliente);
+        }
+
+        FacturaEntity facturaActualizada = this.crudFactura.save(facturaEntity);
+        return this.facturaMapper.toDto(facturaActualizada);
     }
 
     @Override

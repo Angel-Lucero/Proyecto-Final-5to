@@ -37,5 +37,12 @@ public interface ContratoMapper {
     @Mapping(target = "id", ignore = true)
     @Mapping(target = "proyecto", ignore = true)
     @Mapping(target = "freelancer", ignore = true)
+    @Mapping(target = "fechaFin", ignore = true)
+    @Mapping(source = "contractNumber", target = "numeroContrato")
+    @Mapping(source = "terms", target = "terminos")
+    @Mapping(source = "type", target = "tipo")
+    @Mapping(source = "agreedAmount", target = "montoAcordado")
+    @Mapping(source = "signedDate", target = "fechaFirma")
+    @Mapping(source = "status", target = "estado")
     void updateEntityFromModDto(ModContratoDto dto, @MappingTarget ContratoEntity entity);
 }
